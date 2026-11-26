@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --deep: #102d24;
+  --mech: #1e6548;
+  --lime: #9ccb40;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Manrope', Inter, system-ui, sans-serif;
+  color: #252d29;
+  background: #f7f9f7;
+}
+
+::selection {
+  background: #9ccb40;
+  color: #102d24;
+}
