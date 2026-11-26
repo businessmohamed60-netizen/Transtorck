@@ -14,6 +14,7 @@ export default {
       },
       fontFamily: {
         sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Barlow Condensed', 'Arial Narrow', 'sans-serif'],
       },
       maxWidth: {
         site: '1280px',

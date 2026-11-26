@@ -17,6 +17,14 @@ export interface Product {
   description: string;
 }
 
+export interface ProductDetails {
+  material: string;
+  includes: string;
+  oemReferences: string;
+  kitContents: string[];
+  compatibleTransmissions: string[];
+}
+
 export const categories: Category[] = [
   {
     slug: 'kits-reparation',
@@ -158,3 +166,62 @@ export const products: Product[] = [
 ];
 
 export const manufacturers = [...new Set(products.map((p) => p.manufacturer))];
+
+export const productDetails: Record<string, ProductDetails> = {
+  'TK-AL4-01': {
+    material: 'Composants qualité équipementier',
+    includes: 'Embrayages, joints, filtre et composants hydrauliques',
+    oemReferences: 'AL4 / DP0 / 4HP20',
+    kitContents: ['Jeu de disques d’embrayage', 'Jeu de joints complet', 'Filtre de transmission', 'Joints toriques et composants hydrauliques'],
+    compatibleTransmissions: ['AL4', 'DP0', '4HP20'],
+  },
+  'TK-09G-02': {
+    material: 'Friction haute performance',
+    includes: 'Jeu complet de disques et séparateurs',
+    oemReferences: '09G / TF-60SN',
+    kitContents: ['Disques garnis', 'Disques métalliques', 'Jeu de joints', 'Notice de montage'],
+    compatibleTransmissions: ['09G', 'TF-60SN'],
+  },
+  'TK-ZF6-03': {
+    material: 'Composite filtrant qualité OEM',
+    includes: 'Filtre et joint de carter',
+    oemReferences: '6HP26 / 6HP28 / 6HP32',
+    kitContents: ['Filtre de boîte', 'Joint de carter', 'Visserie de remplacement'],
+    compatibleTransmissions: ['6HP26', '6HP28', '6HP32'],
+  },
+  'TK-722-04': {
+    material: 'Acier et composants électromécaniques',
+    includes: 'Solénoïdes testés individuellement',
+    oemReferences: '722.6 / 5G-Tronic',
+    kitContents: ['Solénoïdes de régulation', 'Joints de remplacement', 'Connectique'],
+    compatibleTransmissions: ['722.6', '5G-Tronic'],
+  },
+  'TK-U14-05': {
+    material: 'Acier équilibré dynamiquement',
+    includes: 'Convertisseur de couple reconditionné',
+    oemReferences: 'U140E / U151E',
+    kitContents: ['Convertisseur de couple', 'Contrôle d’équilibrage', 'Protection de transport'],
+    compatibleTransmissions: ['U140E', 'U151E'],
+  },
+  'TK-6T7-06': {
+    material: 'Cuivre, polymère et connecteurs étanches',
+    includes: 'Faisceau interne complet',
+    oemReferences: '6T40 / 6T45 / 6T50',
+    kitContents: ['Faisceau interne', 'Capteurs de régime', 'Connecteurs et joints'],
+    compatibleTransmissions: ['6T40', '6T45', '6T50'],
+  },
+  'TK-JF0-07': {
+    material: 'Acier traité et composants renforcés',
+    includes: 'Poulies, chaîne, pistons et joints',
+    oemReferences: 'JF011E / RE0F10A',
+    kitContents: ['Poulie primaire', 'Poulie secondaire', 'Chaîne CVT', 'Pistons et joints'],
+    compatibleTransmissions: ['JF011E', 'RE0F10A'],
+  },
+  'TK-AWF-08': {
+    material: 'Friction qualité équipementier',
+    includes: 'Jeu complet d’embrayages',
+    oemReferences: 'AWF8F35 / 8F35',
+    kitContents: ['Disques garnis', 'Disques métalliques', 'Joints de piston', 'Documentation technique'],
+    compatibleTransmissions: ['AWF8F35', '8F35'],
+  },
+};

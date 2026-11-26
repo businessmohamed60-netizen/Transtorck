@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Search, Globe, FileText, Lock } from 'lucide-react';
+import { useQuote } from '@/context/QuoteContext';
 
 const links = [
   { to: '/', label: 'Accueil' },
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { count } = useQuote();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -34,18 +36,20 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto max-w-site px-4 sm:px-6">
-        <div className="flex h-16 items-center gap-3 lg:h-[72px] lg:gap-5">
-          <Link to="/" className="flex shrink-0 items-center gap-2.5 text-white">
-            <span className="grid h-9 w-9 place-items-center rounded-full border-[5px] border-lime border-t-transparent transition-transform duration-500 hover:rotate-180" />
-            <span className="text-lg font-extrabold tracking-[0.12em]">TRANSTORK</span>
+        <div className="flex h-[68px] items-center gap-3 lg:h-[76px] lg:gap-6">
+          <Link to="/" className="group flex shrink-0 items-center gap-2.5 text-white">
+            <span className="relative grid h-9 w-9 place-items-center rounded-full border-[4px] border-lime border-t-transparent transition-transform duration-500 group-hover:rotate-180">
+              <span className="h-2 w-2 rounded-full bg-lime" />
+            </span>
+            <span className="leading-none"><span className="block font-display text-[1.65rem] font-bold uppercase tracking-[0.08em]">TRANSTORK</span><span className="hidden text-[8px] font-bold uppercase tracking-[0.24em] text-lime/80 sm:block">Automatic transmission parts</span></span>
           </Link>
 
-          <nav className="hidden items-center xl:flex">
+          <nav className="hidden items-center rounded-2xl border border-white/10 bg-white/[0.06] p-1 xl:flex">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors ${
                   location.pathname === l.to
                     ? 'text-white shadow-[inset_0_-2px_0_0_var(--tw-shadow-color)] shadow-lime'
                     : 'text-white/75 hover:bg-white/10 hover:text-white'
@@ -79,7 +83,7 @@ export default function Navbar() {
               </button>
             </form>
 
-            <div className="flex items-center overflow-hidden rounded-xl bg-white/10 text-sm text-white">
+            <div className="flex items-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.08] text-sm text-white">
               <Globe size={15} className="ml-2.5 text-white/60" />
               <select
                 aria-label="Langue"
@@ -103,16 +107,16 @@ export default function Navbar() {
 
             <Link
               to="/devis"
-              className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-sm font-bold text-deep transition hover:bg-[#b0dc57] hover:shadow-md hover:shadow-lime/25"
+              className="inline-flex items-center gap-2 rounded-xl bg-lime px-4 py-2.5 text-sm font-extrabold text-deep transition hover:bg-[#b0dc57] hover:shadow-lg hover:shadow-lime/25"
             >
               <FileText size={15} />
               Devis
-              <span className="rounded-full bg-deep px-2 py-0.5 text-xs font-extrabold text-lime">0</span>
+              <span className="grid min-w-5 place-items-center rounded-md bg-deep px-1.5 py-0.5 text-xs font-extrabold text-lime">{count}</span>
             </Link>
           </div>
 
           <button
-            className="ml-auto rounded-lg border border-white/30 p-2 text-white transition hover:bg-white/10 md:hidden"
+            className="ml-auto rounded-xl border border-white/20 bg-white/10 p-2.5 text-white transition hover:bg-white/15 md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label="Menu"
             aria-expanded={open}

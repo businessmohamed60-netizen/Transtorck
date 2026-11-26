@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search, Settings, Cog, ShieldCheck, Wrench, BookOpen, Headset } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
-import { products, categories, type Product } from '@/data';
+import { products, categories } from '@/data';
+import { useQuote } from '@/context/QuoteContext';
 
 const pillars = [
   { icon: Settings, title: 'Précision technique', text: 'Tolérances et compatibilité vérifiées par famille de boîte.' },
@@ -12,7 +13,7 @@ const pillars = [
 
 export default function Home() {
   const featured = products.slice(0, 4);
-  const addToQuote = (_p: Product) => {};
+  const { add: addToQuote } = useQuote();
 
   return (
     <>

@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Home from '@/pages/Home';
 import Catalogue from '@/pages/Catalogue';
+import Produit from '@/pages/Produit';
 import RechercheBoite from '@/pages/RechercheBoite';
 import Bibliotheque from '@/pages/Bibliotheque';
 import APropos from '@/pages/APropos';
@@ -10,6 +11,7 @@ import Contact from '@/pages/Contact';
 import Devis from '@/pages/Devis';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminDashboard from '@/pages/AdminDashboard';
+import { QuoteProvider } from '@/context/QuoteContext';
 
 function AdminGuard({ children }: { children: React.ReactElement }) {
   if (!sessionStorage.getItem('transtork_admin')) {
@@ -31,7 +33,8 @@ function SiteLayout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <HashRouter>
-      <Routes>
+      <QuoteProvider>
+        <Routes>
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route
           path="/admin"
@@ -48,6 +51,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/catalogue" element={<Catalogue />} />
+                <Route path="/produit/:ref" element={<Produit />} />
                 <Route path="/recherche-boite" element={<RechercheBoite />} />
                 <Route path="/bibliotheque" element={<Bibliotheque />} />
                 <Route path="/a-propos" element={<APropos />} />
@@ -58,7 +62,8 @@ export default function App() {
             </SiteLayout>
           }
         />
-      </Routes>
+        </Routes>
+      </QuoteProvider>
     </HashRouter>
   );
 }
