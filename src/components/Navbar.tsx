@@ -57,7 +57,7 @@ export default function Navbar() {
             <Link to="/devis" className="inline-flex items-center gap-2 rounded-xl bg-lime px-4 py-2.5 text-sm font-extrabold text-deep transition hover:bg-[#b0dc57] hover:shadow-lg hover:shadow-lime/25"><FileText size={15} />{t('nav.quote')}<span className="grid min-w-5 place-items-center rounded-md bg-deep px-1.5 py-0.5 text-xs font-extrabold text-lime">{count}</span></Link>
           </div>
 
-          <button className="ml-auto rounded-xl border border-white/20 bg-white/10 p-2.5 text-white transition hover:bg-white/15 md:hidden" onClick={() => setOpen((current) => !current)} aria-label="Menu" aria-expanded={open}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+          <button className="ml-auto rounded-xl border border-white/20 bg-white/10 p-2.5 text-white transition hover:bg-white/15 md:hidden" onClick={() => setOpen((current) => !current)} aria-label={t('nav.menu')} aria-expanded={open}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </div>
 
