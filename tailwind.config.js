@@ -13,8 +13,8 @@ export default {
         mute: '#68756E',
       },
       fontFamily: {
-        sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Barlow Condensed', 'Arial Narrow', 'sans-serif'],
+        sans: ['DM Sans', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Space Grotesk', 'Inter', 'sans-serif'],
       },
       maxWidth: {
         site: '1280px',

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -15,14 +15,14 @@ html {
 }
 
 body {
-  font-family: 'Manrope', Inter, system-ui, sans-serif;
+  font-family: 'DM Sans', Inter, system-ui, sans-serif;
   font-feature-settings: 'cv11' 1, 'ss01' 1;
   color: #252d29;
   background: #f7f9f7;
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Space Grotesk', Inter, sans-serif;
   letter-spacing: -0.015em;
 }
 

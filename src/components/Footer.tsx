@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useLocale } from '@/context/LocaleContext';
 
 export default function Footer() {
+  const { t } = useLocale();
+
   return (
     <footer className="mt-auto bg-deep pb-8 pt-14 text-white/75">
       <div className="mx-auto grid max-w-site gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
@@ -14,7 +17,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h3 className="text-sm font-bold text-white">Catalogue</h3>
+          <h3 className="text-sm font-bold text-white">{t('nav.catalogue')}</h3>
           <ul className="mt-3 space-y-1.5 text-sm">
             <li><Link className="transition hover:text-lime" to="/catalogue">Kits de réparation</Link></li>
             <li><Link className="transition hover:text-lime" to="/catalogue">Embrayages</Link></li>
@@ -23,7 +26,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-bold text-white">Ressources</h3>
+          <h3 className="text-sm font-bold text-white">{t('nav.library')}</h3>
           <ul className="mt-3 space-y-1.5 text-sm">
             <li><Link className="transition hover:text-lime" to="/recherche-boite">Recherche de boîte</Link></li>
             <li><Link className="transition hover:text-lime" to="/bibliotheque">Bibliothèque technique</Link></li>
@@ -32,7 +35,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-bold text-white">Contact</h3>
+          <h3 className="text-sm font-bold text-white">{t('nav.contact')}</h3>
           <ul className="mt-3 space-y-1.5 text-sm">
             <li><a className="transition hover:text-lime" href="tel:+212600000000">+212 6 00 00 00 00</a></li>
             <li><a className="transition hover:text-lime" href="mailto:contact@transtork.com">contact@transtork.com</a></li>
