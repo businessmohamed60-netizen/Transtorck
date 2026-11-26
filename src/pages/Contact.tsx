@@ -13,7 +13,19 @@ export default function Contact() {
 
   return (
     <>
-      <div className="bg-deep pb-14 pt-28 text-white lg:pt-36"><div className="mx-auto max-w-site px-4 sm:px-6"><h1 className="text-3xl font-extrabold lg:text-4xl">{t('contact.title')}</h1><p className="mt-2 text-white/75">{t('contact.description')}</p></div></div>
+      <section className="relative isolate overflow-hidden bg-deep pb-20 pt-28 text-white lg:pb-24 lg:pt-36">
+        <img src="/Global_Contact_Us_Office_Banner.png" alt={t('contact.title')} className="absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high" />
+        <div className="absolute inset-0 bg-deep/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-deep/90 via-deep/55 to-deep/10" />
+        <div className="absolute inset-x-0 bottom-0 h-1 bg-lime/80" />
+        <div className="relative mx-auto max-w-site px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-lime">TRANSTORK / Support professionnel</span>
+            <h1 className="mt-5 font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">{t('contact.title')}</h1>
+            <p className="mt-5 max-w-xl text-base leading-8 text-white/85 sm:text-lg">{t('contact.description')}</p>
+          </div>
+        </div>
+      </section>
       <div className="mx-auto grid max-w-site gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
         <div className="grid content-start gap-4">{contacts.map((contact) => <div key={contact.title} className="flex items-start gap-4 rounded-2xl border border-grey bg-white p-5"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mech/10 text-mech"><contact.icon size={20} /></span><div><h2 className="text-sm font-bold text-graph">{contact.title}</h2>{contact.href ? <a href={contact.href} className="text-sm text-mute hover:text-mech">{contact.value}</a> : <p className="text-sm text-mute">{contact.value}</p>}</div></div>)}</div>
         <div className="rounded-3xl border border-grey bg-white p-7 shadow-lg shadow-deep/5 lg:p-9">

@@ -25,7 +25,7 @@ export default function Bibliotheque() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-deep pb-16 pt-28 text-white lg:pb-20 lg:pt-36">
-        <img src="/TRANSTORK_Engineering_Catalog_Workspace_(1).png" alt={t('library.title')} className="absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high" />
+        <img src="/TRANSTORK_Technical_Library_Workspace.png" alt={t('library.title')} className="absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high" />
         <div className="absolute inset-0 bg-deep/75" />
         <div className="absolute inset-0 bg-gradient-to-r from-deep/95 via-deep/65 to-deep/10" />
         <div className="absolute inset-x-0 bottom-0 h-1 bg-lime/70" />
